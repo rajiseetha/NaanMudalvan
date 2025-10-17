@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block Slide with Comment Section</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0066cc;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .post {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 350px;
+      transition: transform 0.3s ease;
+    }
+
+    .post:hover {
+      transform: scale(1.03);
+    }
+
+    .post img {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px 10px 0 0;
+      object-fit: cover;
+    }
+
+    .post-content {
+      padding: 15px;
+    }
+
+    .post-content h3 {
+      color: #333;
+      margin: 0 0 10px 0;
+    }
+
+    .post-content p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .comment-section {
+      border-top: 1px solid #ddd;
+      background-color: #fafafa;
+      padding: 10px 15px;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .comment-section h4 {
+      margin: 0 0 10px 0;
+      color: #0066cc;
+      font-size: 16px;
+    }
+
+    .comments {
+      max-height: 120px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .comments p {
+      background-color: #e7f0ff;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .comment-input {
+      display: flex;
+      gap: 8px;
+    }
+
+    .comment-input input {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .comment-input button {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .comment-input button:hover {
+      background-color: #004c99;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Block Slide with Comment Section</header>
+
+  <div class="container">
+    <!-- Post 1 -->
+    <div class="post">
+      <img src="https://picsum.photos/400/200?random=1" alt="Post Image">
+      <div class="post-content">
+        <h3>Post 1: Introduction</h3>
+        <p>This post introduces the idea of showing blocks with a comment section.</p>
+      </div>
+      <div class="comment-section">
+        <h4>Comments</h4>
+        <div class="comments"></div>
+        <div class="comment-input">
+          <input type="text" placeholder="Write a comment...">
+          <button>Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post 2 -->
+    <div class="post">
+      <img src="https://picsum.photos/400/200?random=2" alt="Post Image">
+      <div class="post-content">
+        <h3>Post 2: Functionality</h3>
+        <p>Here you can type and add your comments dynamically using JavaScript.</p>
+      </div>
+      <div class="comment-section">
+        <h4>Comments</h4>
+        <div class="comments"></div>
+        <div class="comment-input">
+          <input type="text" placeholder="Write a comment...">
+          <button>Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post 3 -->
+    <div class="post">
+      <img src="https://picsum.photos/400/200?random=3" alt="Post Image">
+      <div class="post-content">
+        <h3>Post 3: Future Scope</h3>
+        <p>This can be expanded to include user login, profile, and database connectivity.</p>
+      </div>
+      <div class="comment-section">
+        <h4>Comments</h4>
+        <div class="comments"></div>
+        <div class="comment-input">
+          <input type="text" placeholder="Write a comment...">
+          <button>Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Enable adding comments for all posts
+    document.querySelectorAll(".comment-input button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const input = button.previousElementSibling;
+        const commentText = input.value.trim();
+
+        if (commentText !== "") {
+          const commentsContainer = button.closest(".comment-section").querySelector(".comments");
+          const commentElement = document.createElement("p");
+          commentElement.textContent = commentText;
+          commentsContainer.appendChild(commentElement);
+          input.value = "";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
